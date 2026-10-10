@@ -1,53 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Mahasiswa</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-light d-flex flex-column min-vh-100">
-<nav class="navbar navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand" href="#">Prodi SI</a>
+@extends('layouts.app')
 
-        <ul class="navbar-nav ms-auto flex-row">
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/') }}">Home</a>
-            </li>
+@section('title', 'Profile Mahasiswa')
 
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/profile') }}">Profile</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/about') }}">About</a>
-            </li>
-        </ul>
-    </div>
-</nav>
-
-    <div class="container mt-5">
-        <h1 class="text-center mb-4">Profile Mahasiswa</h1>
-        <div class="card mx-auto justify-content-center" style="max-width: 600px;">
-            <div class="card-header">
-                <center>
-                    <img src="{{ asset('images/profil.jpg') }}" alt="Foto Profil">
-                </center>
-                <h3 class="card-title text-center">{{ $mahasiswa['nama'] }}</h3>
-            </div>
-            <div class="card-body">
-                <p class="card-text"><strong>NIM: </strong> {{ $mahasiswa['nim'] }}</p>
-                <p class="card-text"><strong>Program Studi: </strong> {{ $mahasiswa['prodi'] }}</p>
-                <p class="card-text"><strong>Email: </strong> {{ $mahasiswa['email'] }}</p>
-                <p class="card-text"><strong>Kampus: </strong> {{ $mahasiswa['kampus'] }}</p>
-            </div>
+@section('content')
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Profile Mahasiswa</h1>
+    <div class="card mx-auto" style="max-width: 600px;">
+        <div class="card-header text-center">
+            {{-- Class d-block mx-auto memastikan gambar terpusat sempurna --}}
+            <img src="{{ asset('images/profil.jpg') }}" 
+                 alt="Foto Profil" 
+                 class="img-fluid rounded-circle d-block mx-auto my-3" 
+                 style="width: 150px; height: 150px; object-fit: cover;">
+            <h3 class="card-title text-center">{{ $mahasiswa['nama'] }}</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-text"><strong>NIM: </strong> {{ $mahasiswa['nim'] }}</p>
+            <p class="card-text"><strong>Program Studi: </strong> {{ $mahasiswa['prodi'] }}</p>
+            <p class="card-text"><strong>Email: </strong> {{ $mahasiswa['email'] }}</p>
+            <p class="card-text"><strong>Kampus: </strong> {{ $mahasiswa['kampus'] }}</p>
         </div>
     </div>
-
-    <footer class="bg-white text-dark border-top text-center py-3 mt-auto">
-        <p>&copy; All rights reserved.</p>
-    </footer>
-
-</body>
-</html>
+</div>
+@endsection

@@ -1,40 +1,23 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar navbar-dark bg-primary">
     <div class="container">
+        <a class="navbar-brand" href="#">Prodi SI</a>
 
-        <a class="navbar-brand" href="{{ route('home') }}">
-            Prodi SI
-        </a>
+        <ul class="navbar-nav ms-auto flex-row">
+            <li class="nav-item">
+                <a class="nav-link px-3" href="{{ url('/') }}">Home</a>
+            </li>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+            <li class="nav-item">
+                <a class="nav-link px-3" href="{{ url('/profile') }}">Profile</a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link px-3" href="{{ url('/project') }}">Project</a>
+            </li>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-
-                <li class="nav-item">
-                    <a href="{{ route('home') }}" class="nav-link">
-                        Home
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('profile') }}" class="nav-link">
-                        Profile
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('about') }}" class="nav-link">
-                        About
-                    </a>
-                </li>
-
-            </ul>
-        </div>
-
+            <li class="nav-item">
+                <a class="nav-link px-3" href="{{ url('/about') }}">About</a>
+            </li>
+        </ul>
     </div>
 </nav>
