@@ -1,23 +1,30 @@
-<nav class="navbar navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand" href="#">Prodi SI</a>
-
-        <ul class="navbar-nav ms-auto flex-row">
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/') }}">Home</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/profile') }}">Profile</a>
-            </li>
-            
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/project') }}">Project</a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/about') }}">About</a>
-            </li>
-        </ul>
-    </div>
-</nav>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url('/') }}">Prodi SI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="{{ url('/') }}" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url('/profile') }}" class="nav-link">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url('/project') }}" class="nav-link">Project</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url('/about') }}" class="nav-link">About</a>
+                    </li>
+                     <li class="nav-item">
+                        <a href="{{ url('/admin') }}" class="nav-link">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
