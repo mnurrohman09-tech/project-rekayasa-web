@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
@@ -12,7 +13,7 @@ class LoginController extends Controller
     {
         if (Auth::check()) {
             return redirect()->route('admin.home');
-        } else{
+        } else {
             return view('login');
         }
     }
@@ -23,16 +24,15 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
+            
             return redirect()->route('admin.home');
-        } else{
-            session()->flash('error', 'Email atau Password Salah');
-        
-
+        } else {
+            Session::flash('error', 'Email atau password salah.');
+            
             return redirect('/login');
         }
     }
-    
+
     public function actionLogout(Request $request)
     {
         Auth::logout();

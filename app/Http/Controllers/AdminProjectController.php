@@ -57,7 +57,7 @@ class AdminProjectController extends Controller
 
         Project::create($data);
 
-        return redirect()->route('admin.project.index')
+        return redirect()->route('admin.projects.index')
             ->with('success', 'Project berhasil ditambahkan.');
     }
 
@@ -119,7 +119,7 @@ class AdminProjectController extends Controller
 
         $project->update($data);
 
-        return redirect()->route('admin.project.index')
+        return redirect()->route('admin.projects.index')
             ->with('success', 'Project berhasil diperbarui.');
     }
 
@@ -137,7 +137,7 @@ class AdminProjectController extends Controller
 
         $project->delete();
 
-        return redirect()->route('admin.project.index')
+        return redirect()->route('admin.projects.index')
             ->with('success', 'Project berhasil dihapus.');
     }
 }

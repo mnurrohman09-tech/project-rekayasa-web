@@ -5,7 +5,7 @@
 @section('content')
 <div class="container">
     <div class="mb-3">
-        <a href="{{ route('project.index') }}" class="btn btn-outline-secondary btn-sm">
+        <a href="{{ route('projects.index') }}" class="btn btn-outline-secondary btn-sm">
             &larr; Kembali ke Daftar Project
         </a>
     </div>

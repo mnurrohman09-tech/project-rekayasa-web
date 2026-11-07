@@ -7,7 +7,7 @@
         <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                 <h5 class="mb-0">Detail Project</h5>
-                <a href="{{ route('admin.project.index') }}" class="btn btn-secondary btn-sm">Kembali</a>
+                <a href="{{ route('admin.projects.index') }}" class="btn btn-secondary btn-sm">Kembali</a>
             </div>
 
             <table class="table table-borderless mb-0">
@@ -49,7 +49,7 @@
             </table>
 
             <div class="mt-4">
-                <a href="{{ route('admin.project.edit', $project->id) }}" class="btn btn-warning">Edit</a>
+                <a href="{{ route('admin.projects.edit', $project->id) }}" class="btn btn-warning">Edit</a>
             </div>
         </div>
     </div>

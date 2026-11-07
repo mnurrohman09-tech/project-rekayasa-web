@@ -1,30 +1,38 @@
+
 <?php
 
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MahasiswaController;
-use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\projectController;
 use Illuminate\Support\Facades\Route;
 
+// LOGIN
 Route::get('/login', [LoginController::class, 'index'])->name('login');
-Route::post('/actionlogin', [LoginController::class, 'actionLogin'])->name('action.Login');
-Route::get('/logout', [LoginController::class, 'actionLogout'])->name('actionLogout');
+Route::post('/actionlogin', [LoginController::class, 'actionLogin'])->name('actionlogin');
+Route::post('/logout', [LoginController::class, 'actionLogout'])->middleware('auth')->name('logout');
+
+// HALAMAN PUBLIC
 Route::get('/', function () {
     return view('page.home');
 });
 
 Route::get('/profile', [MahasiswaController::class, 'index']);
-Route::get('/project', [ProjectController::class, 'index'])->name('project.index');
-Route::get('/project/{id}', [ProjectController::class, 'show'])->name('project.show');
+
+Route::get('/projects', [projectController::class, 'index'])->name('projects.index');
+Route::get('/projects/{id}', [projectController::class, 'show'])->name('projects.show');
 
 Route::get('/about', function () {
     return view('page.about');
 });
 
-Route::prefix('admin')->name('admin.')->group(function () {
+// HALAMAN ADMIN
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+
     Route::get('/', function () {
         return view('admin.home');
     })->name('home');
 
     Route::resource('projects', AdminProjectController::class);
+
 });

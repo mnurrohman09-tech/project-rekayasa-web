@@ -7,7 +7,7 @@
         <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h5 class="mb-0">Data Project</h5>
-                <a href="{{ route('admin.project.create') }}" class="btn btn-primary">Tambah Project</a>
+                <a href="{{ route('admin.projects.create') }}" class="btn btn-primary">Tambah Project</a>
             </div>
 
             @if (session('success'))
@@ -48,11 +48,11 @@
                                 </td>
                                 <td>
                                     <div class="d-flex flex-wrap gap-1">
-                                        <a href="{{ route('admin.project.show', $project->id) }}"
+                                        <a href="{{ route('admin.projects.show', $project->id) }}"
                                             class="btn btn-sm btn-info text-white">Detail</a>
-                                        <a href="{{ route('admin.project.edit', $project->id) }}"
+                                        <a href="{{ route('admin.projects.edit', $project->id) }}"
                                             class="btn btn-sm btn-warning">Edit</a>
-                                        <form action="{{ route('admin.project.destroy', $project->id) }}"
+                                        <form action="{{ route('admin.projects.destroy', $project->id) }}"
                                             method="POST"
                                             onsubmit="return confirm('Apakah Anda yakin ingin menghapus project ini?')">
                                             @csrf

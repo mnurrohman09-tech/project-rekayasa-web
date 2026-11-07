@@ -24,7 +24,7 @@
                 </div>
                 <div class="card-footer bg-white border-0 pb-3">
                     <small class="text-muted">Tech: {{ $project->teknologi}}</small>
-                    <a href="{{ route('project.show', $project->id) }}"
+                    <a href="{{ route('projects.show', $project->id) }}"
                     class="btn btn-primary w-100">Lihat Detail</a>
                 </div>
             </div>
