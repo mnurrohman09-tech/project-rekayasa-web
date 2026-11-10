@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class AdminProjectController extends Controller
@@ -13,7 +14,7 @@ class AdminProjectController extends Controller
     public function index()
     {
         $projects = Project::latest()->get();
-        return view('admin.project.index', compact('projects'));
+        return view('admin.projects.index', compact('projects'));
     }
 
     /**
@@ -21,7 +22,7 @@ class AdminProjectController extends Controller
      */
     public function create()
     {
-        return view('admin.project.create');
+        return view('admin.projects.create');
     }
 
     /**
@@ -67,7 +68,7 @@ class AdminProjectController extends Controller
     public function show(string $id)
     {
         $project = Project::findOrFail($id);
-        return view('admin.project.show', compact('project'));
+        return view('admin.projects.show', compact('project'));
     }
 
     /**
@@ -76,7 +77,7 @@ class AdminProjectController extends Controller
     public function edit(string $id)
     {
         $project = Project::findOrFail($id);
-        return view('admin.project.edit', compact('project'));
+        return view('admin.projects.edit', compact('project'));
     }
 
     /**
@@ -139,5 +140,19 @@ class AdminProjectController extends Controller
 
         return redirect()->route('admin.projects.index')
             ->with('success', 'Project berhasil dihapus.');
+    }
+
+    public function exportPdf()
+    {
+        $projects = Project::all();
+
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
+            ->setPaper('a4', 'landscape')
+            ->setOptions([
+                'chroot' => public_path(),
+                'isRemoteEnabled' => true,
+            ]);
+
+        return $pdf->stream('projects.pdf');
     }
 }
