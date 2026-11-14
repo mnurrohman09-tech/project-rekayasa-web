@@ -11,9 +11,20 @@ class AdminProjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request) // 1. Tambahkan parameter Request $request
     {
-        $projects = Project::latest()->get();
+        $search = $request->input('search');
+
+        // 2. Tambahkan logika pencarian & pagination (atau tetap get() jika tidak ingin pakai pagination)
+        $projects = Project::when($search, function ($query, $search) {
+            return $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('teknologi', 'like', "%{$search}%")
+                  ->orWhere('status', 'like', "%{$search}%");
+            });
+        })->latest()->paginate(6); // Bisa diubah jadi ->get() jika tidak pakai pagination
+
         return view('admin.projects.index', compact('projects'));
     }
 
@@ -107,7 +118,6 @@ class AdminProjectController extends Controller
         $data = $request->only(['title', 'description', 'teknologi', 'status']);
 
         if ($request->hasFile('image')) {
-            // Hapus gambar lama kalau ada, supaya folder images tidak menumpuk file tak terpakai
             if ($project->image && file_exists(public_path('images/' . $project->image))) {
                 unlink(public_path('images/' . $project->image));
             }
@@ -131,7 +141,6 @@ class AdminProjectController extends Controller
     {
         $project = Project::findOrFail($id);
 
-        // Hapus file gambarnya sekalian supaya tidak jadi sampah di folder public/images
         if ($project->image && file_exists(public_path('images/' . $project->image))) {
             unlink(public_path('images/' . $project->image));
         }
