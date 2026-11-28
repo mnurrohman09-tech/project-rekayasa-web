@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\projectController;
@@ -31,6 +33,15 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('admin.home');
     })->name('home');
+
+    // Halaman tabel & CRUD Users (Blade)
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+    Route::put('/users/{id}', [AdminUserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+
+    // Endpoint JSON untuk DataTables / AJAX (opsional)
+    Route::get('/users/data', [UserController::class, 'getData'])->name('users.data');
 
     Route::get('projects/pdf', [AdminProjectController::class, 'exportPdf'])->name('projects.pdf');
 

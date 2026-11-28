@@ -30,6 +30,12 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            /** @var User $user      */
+            $user = Auth::user();
+            $user->tokens()->where('name', 'web_admin_token')->delete();
+            $token = $user->createToken('web_admin_token')->plainTextToken;
+            session(['api_token' => $token]);
+
 
             return redirect()->intended(route('admin.home'));
         }
@@ -37,6 +43,16 @@ class LoginController extends Controller
         return back()
             ->withErrors(['email' => 'Email atau password salah.'])
             ->onlyInput('email');
+    }
+
+    public function actionLogout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 
     public function register(Request $request)
@@ -55,7 +71,7 @@ class LoginController extends Controller
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
-                'password' => bcrypt($request->password),
+                'password' => $request->password,
             ]);
 
             $token = $user->createToken('auth_token')->plainTextToken;

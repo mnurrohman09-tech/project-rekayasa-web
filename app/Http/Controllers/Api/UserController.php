@@ -13,24 +13,39 @@ class UserController extends Controller
      */
     public function index()
     {
-        //
         $users = User::all();
 
-        return response()->json(
-            [
+        return response()->json([
+            'success' => true,
+            'message' => 'Data user berhasil diambil.',
+            'data' => $users,
+        ]);
+    }
+
+    public function getData()
+    {
+        try {
+            $users = User::all();
+
+            return response()->json([
                 'success' => true,
                 'message' => 'Data user berhasil diambil.',
                 'data' => $users,
-            ]
-        );
-    }
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal memuat data user.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    } // <-- Penutup method getData() yang sebelumnya hilang
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        //
         $validate = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
@@ -42,14 +57,11 @@ class UserController extends Controller
 
         $user = User::create($validate);
 
-        return response()->json(
-            [
-                'success' => true,
-                'message' => 'User berhasil dibuat.',
-                'data' => $user,
-            ],
-            201
-        );
+        return response()->json([
+            'success' => true,
+            'message' => 'User berhasil dibuat.',
+            'data' => $user,
+        ], 201);
     }
 
     /**
@@ -57,27 +69,20 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        //
         try {
             $user = User::findOrFail($id);
 
-            return response()->json(
-                [
-                    'success' => true,
-                    'message' => 'Data user berhasil diambil.',
-                    'data' => $user,
-                ],
-                200
-            );
+            return response()->json([
+                'success' => true,
+                'message' => 'Data user berhasil diambil.',
+                'data' => $user,
+            ], 200);
         } catch (\Exception $e) {
-            return response()->json(
-                [
-                    'success' => false,
-                    'message' => 'Data user tidak ditemukan.',
-                    'error' => $e->getMessage(),
-                ],
-                404
-            );
+            return response()->json([
+                'success' => false,
+                'message' => 'Data user tidak ditemukan.',
+                'error' => $e->getMessage(),
+            ], 404);
         }
     }
 
@@ -86,7 +91,6 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
         try {
             $user = User::findOrFail($id);
 
@@ -98,23 +102,17 @@ class UserController extends Controller
 
             $user->update($data);
 
-            return response()->json(
-                [
-                    'success' => true,
-                    'message' => 'User berhasil diperbarui.',
-                    'data' => $user,
-                ],
-                200
-            );
+            return response()->json([
+                'success' => true,
+                'message' => 'User berhasil diperbarui.',
+                'data' => $user,
+            ], 200);
         } catch (\Exception $e) {
-            return response()->json(
-                [
-                    'success' => false,
-                    'message' => 'Data user tidak ditemukan.',
-                    'error' => $e->getMessage(),
-                ],
-                404
-            );
+            return response()->json([
+                'success' => false,
+                'message' => 'Data user tidak ditemukan.',
+                'error' => $e->getMessage(),
+            ], 404);
         }
     }
 
@@ -123,27 +121,20 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
         try {
             $user = User::findOrFail($id);
             $user->delete();
 
-            return response()->json(
-                [
-                    'success' => true,
-                    'message' => 'User berhasil dihapus.',
-                ],
-                200
-            );
+            return response()->json([
+                'success' => true,
+                'message' => 'User berhasil dihapus.',
+            ], 200);
         } catch (\Exception $e) {
-            return response()->json(
-                [
-                    'success' => false,
-                    'message' => 'Data user tidak ditemukan.',
-                    'error' => $e->getMessage(),
-                ],
-                404
-            );
+            return response()->json([
+                'success' => false,
+                'message' => 'Data user tidak ditemukan.',
+                'error' => $e->getMessage(),
+            ], 404);
         }
     }
 }
